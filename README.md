@@ -13,10 +13,12 @@ Connect [Meminto](https://meminto.com/) to work with an existing book: organize
 chapters, rename the book, chapters and sections, change the author name and the
 dedication, save approved revisions, delete answers, sections or chapters into
 the book's trash and restore them, import manuscripts and supported photos,
-resume private working notes and check technical print readiness. Seven shared
-workflows support memoirs, family and travel stories, other factual subjects
-and explicitly requested fiction. Guided questions and free writing are both
-welcome. No questionnaire or complete chapter plan is required.
+resume private working notes and check technical print readiness. You can also
+ask how many credits you have and what they were spent on, and how much of your
+book's package is left (pages, words, contributors, images, audio and video).
+Seven shared workflows support memoirs, family and travel stories, other factual
+subjects and explicitly requested fiction. Guided questions and free writing are
+both welcome. No questionnaire or complete chapter plan is required.
 
 ## What the plugin contains
 
@@ -81,8 +83,17 @@ welcome. No questionnaire or complete chapter plan is required.
   complete message and sends it only after you agree; it contains your words, a
   few technical facts, your account name and email (so support can reply) and the
   title and ID of the book concerned, never book text.
-- General book creation, template changes, whole-book deletion, print orders
-  and payments are not supported.
+- Your credit balance and history and your book's progress, usage and limits
+  can be read at any time. Credits and larger packages are bought in your
+  Meminto account, never in the conversation.
+- When the server enables settings changes, you can switch the security
+  question after a QR scan, the weekday of the question email (both owner or
+  assistant only) and your own email notifications for a book. Each change is
+  shown as a preview with old and new values and is saved only after your
+  explicit approval. The CC recipient of book emails is shown to owners and
+  assistants but cannot be changed here.
+- General book creation, template changes, whole-book deletion, print orders,
+  buying credits and payments are not supported.
 - When the server enables private working notes, they stay outside printed
   book content and are private to you and the selected book.
 
@@ -91,7 +102,8 @@ welcome. No questionnaire or complete chapter plan is required.
 The plugin runs no local code. It sends requests only to the Meminto MCP server
 above, which returns the book data needed for the tools Claude calls (for
 example outlines, sections, media metadata, import previews or print findings)
-to Claude so it can answer you. Meminto stores data under its
+to Claude so it can answer you. When you ask about credits, it also returns
+your account's credit balance and history. Meminto stores data under its
 [privacy policy](https://meminto.com/privacy-policy/) and
 [terms](https://meminto.com/general-terms-and-conditions/). You can disconnect
 at any time in Claude's connector settings; disconnecting does not delete your
@@ -102,6 +114,7 @@ Meminto books.
 - "I want to write a book, but I don't know where to start."
 - "Help me turn my memories and notes into a chapter plan."
 - "I already have a manuscript. Help me organize it into a book."
+- "How many credits do I have, and how much audio is left in my book?"
 
 The connection is needed for stored book operations, not to discuss an idea.
 A plan in the conversation does not create a book in Meminto. An installation
