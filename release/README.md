@@ -13,7 +13,7 @@ Upload it at platform.openai.com/plugins → "Upload new or existing plugin".
 ChatGPT gives every published plugin version a new URL. Our websites, the help
 center and the web app link to `https://memin.to/chatgpt` (YOURLS) instead.
 
-After a new version is published in ChatGPT, put its URL into
+After a new version is published in ChatGPT, put its URL (keep `?q=Meminto`) into
 `chatgpt-plugin-url.txt` and merge to `main`. The workflow
 `.github/workflows/chatgpt-shortlink.yml` then points the short link at it and
 checks the result. It can also be run by hand (Actions → ChatGPT short link).

@@ -7,6 +7,11 @@ on:
     branches: [main]
     paths: [release/chatgpt-plugin-url.txt]
   workflow_dispatch:
+    inputs:
+      force:
+        description: Send the update even if the link is already right (setup check)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -21,4 +26,5 @@ jobs:
         env:
           YOURLS_SIGNATURE: ${{ secrets.YOURLS_SIGNATURE }}
           YOURLS_API: ${{ vars.YOURLS_API }}
+          YOURLS_FORCE: ${{ inputs.force }}
         run: release/update-chatgpt-shortlink.sh
