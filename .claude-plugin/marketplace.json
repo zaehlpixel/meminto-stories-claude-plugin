@@ -1,0 +1,20 @@
+{
+  "name": "meminto",
+  "owner": {
+    "name": "Meminto",
+    "email": "support@meminto.com",
+    "url": "https://meminto.com/"
+  },
+  "metadata": {
+    "description": "Meminto plugins: plan, write and organize your book, then print it with Meminto."
+  },
+  "plugins": [
+    {
+      "name": "meminto-stories",
+      "source": "./",
+      "description": "From idea to printed book: plan, write and organize your book with Meminto.",
+      "category": "productivity",
+      "homepage": "https://meminto.com/"
+    }
+  ]
+}

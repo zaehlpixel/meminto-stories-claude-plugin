@@ -36,6 +36,22 @@ both welcome. No questionnaire or complete chapter plan is required.
 | `import-book` | Private manuscript upload, a proposed structure and a complete conversion review before an approved import. |
 | `check-print-readiness` | Technical print blockers, warnings and optional improvements. |
 
+## Installation
+
+**Claude Code:**
+
+```
+/plugin install meminto-stories --marketplace zaehlpixel/meminto-stories-claude-plugin
+```
+
+Older versions: `/plugin marketplace add zaehlpixel/meminto-stories-claude-plugin`,
+then `/plugin install meminto-stories@meminto`.
+
+**claude.ai and the Claude desktop app (Chat and Cowork):** open
+Customize → Plugins, add a marketplace from GitHub with
+`zaehlpixel/meminto-stories-claude-plugin` and install "meminto-stories".
+Connect Meminto when the plugin asks for it.
+
 ## Requirements
 
 - No Meminto account is needed for conversation-only planning, coaching or
