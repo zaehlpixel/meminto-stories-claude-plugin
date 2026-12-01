@@ -67,10 +67,12 @@ both welcome. No questionnaire or complete chapter plan is required.
   generated pictures.
 - Book permissions, book status and package capacity always apply.
 - When first-book setup is enabled, register and confirm your email in the
-  Meminto browser flow, then grant access separately. Eligible accounts without
-  an owned book can approve one limited starter book after reviewing its theme,
-  title and actual capacities. Blank mode adds no preset questions. A separate
-  permission is required; existing write grants do not automatically include it.
+  Meminto browser flow, then grant access separately. Eligible accounts can
+  approve a free trial book after reviewing its theme, title and actual
+  capacities, also when they already own books (a new trial book is an
+  additional book, never a way to continue an existing one; a few per day).
+  Blank mode adds no preset questions. A separate permission is required;
+  existing write grants do not automatically include it.
 - Titles, the author name on the cover and the dedication change only after you
   approved the exact wording. Before printing, the assistant asks whether you
   want a dedication if the page is still empty.
