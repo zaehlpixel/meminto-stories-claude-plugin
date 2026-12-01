@@ -1,24 +1,24 @@
 name: ChatGPT short link
-
-# Keeps memin.to/chatgpt pointing at the current ChatGPT plugin.
-# Runs when release/chatgpt-plugin-url.txt changes on main, or by hand.
 on:
-  push:
-    branches: [main]
-    paths: [release/chatgpt-plugin-url.txt]
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - uses: actions/checkout@v4
-      - name: Point memin.to/chatgpt at the plugin URL
+      - name: Diagnose YOURLS auth (no secret printed)
         env:
-          YOURLS_SIGNATURE: ${{ secrets.YOURLS_SIGNATURE }}
-          YOURLS_API: ${{ vars.YOURLS_API }}
-        run: release/update-chatgpt-shortlink.sh
+          T: ${{ secrets.YOURLS_SIGNATURE }}
+        run: |
+          api=https://memin.to/yourls-api.php
+          t="$(printf '%s' "$T" | tr -d '[:space:]')"
+          echo "token length raw=${#T} trimmed=${#t}; hex-only: $([[ "$t" =~ ^[0-9a-f]+$ ]] && echo yes || echo no)"
+          echo "runner time: $(date -u)"; curl -sSI "$api" | grep -i '^date\|^server\|^location\|^HTTP'
+          ts=$(date +%s); sig=$(printf '%s%s' "$ts" "$t" | md5sum | cut -d' ' -f1)
+          echo "A timestamped POST:"; curl -sS -X POST "$api" -d "timestamp=$ts&signature=$sig&format=json&action=expand&shorturl=chatgpt" -w ' [%{http_code}]\n' | sed 's#"longurl":"[^"]*"#"longurl":"…"#'
+          echo "B timestamped GET:"; curl -sS "$api?timestamp=$ts&signature=$sig&format=json&action=expand&shorturl=chatgpt" -w ' [%{http_code}]\n'
+          echo "C plain token POST:"; curl -sS -X POST "$api" --data-urlencode "signature=$t" -d "format=json&action=expand&shorturl=chatgpt" -w ' [%{http_code}]\n'
+          echo "D no auth:"; curl -sS -X POST "$api" -d "format=json&action=expand&shorturl=chatgpt" -w ' [%{http_code}]\n'
+          echo "E www host:"; curl -sS -o /dev/null -w '%{http_code} %{redirect_url}\n' "https://memin.to/admin/"
