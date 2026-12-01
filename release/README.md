@@ -1,6 +1,8 @@
 # Release tooling
 
-Not part of the plugin ZIP (`.gitattributes` export-ignore).
+Not part of the plugin ZIP: the archive command below leaves out `.github` and
+`release`. Do not add `.gitattributes` export rules: the Claude directory
+scanner refuses any commit that has one.
 
 ## ChatGPT plugin ZIP
 
@@ -10,7 +12,8 @@ release notes) from `.codex-plugin/plugin.json`. Bump `version` there and in
 assistants' names out of both descriptions (OpenAI flags them). Subtitle and
 display name: at most 30 characters.
 
-    git archive --format=zip --prefix=meminto-stories/ -o meminto-stories-X.Y.Z.zip HEAD
+    git archive --format=zip --prefix=meminto-stories/ -o meminto-stories-X.Y.Z.zip HEAD \
+      -- . ':(exclude).github' ':(exclude)release'
 
 Upload it at platform.openai.com/plugins → "Upload new or existing plugin".
 
