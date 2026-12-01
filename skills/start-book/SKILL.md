@@ -80,6 +80,11 @@ and these capacities. Only then call `create_starter_book` with the exact
 granted its creation permission. A blank book has one empty initial chapter
 and no preset questions. Guided prompts remain optional for the writer.
 
+An author who already owns books can also start a new trial book. It is an
+additional book: when the author wants to continue an existing book, use that
+book instead. Respect `starter_books_left_today`; at zero, explain the daily
+limit rather than retrying.
+
 Read the returned book outline before adding separately approved content.
 A retry may return an existing starter without changing it; use its returned
 ID. If eligibility, capacity or permission is missing, or setup needs support,
