@@ -61,6 +61,32 @@ Connect Meminto when the plugin asks for it.
   Meminto password is entered only on `app.meminto.com`; the plugin contains no
   credentials or tokens.
 
+## What the Meminto server's tools can do
+
+The plugin connects to the Meminto MCP server. Besides reading and writing book
+content, some of its tools act beyond a single text change. Each one runs only
+when you ask for it, and the assistant shows what will happen and waits for your
+explicit approval first:
+
+- **Send:** send a feedback message you approved to Meminto support; create a
+  private upload link for your own files.
+- **Publish into the book:** accept or reject contributions that guests or
+  co-authors submitted, which adds their text to the book or discards it.
+- **Delete:** move an answer, section or chapter to the book's trash (it can be
+  restored); detach or replace a photo or video in an answer; merge or split
+  answers. Whole books and accounts cannot be deleted.
+- **Change access:** show the book's invite link for sharing (only after you
+  agree, because it does not expire); change a collaborator's role; remove a
+  collaborator's or a guest's access to the book.
+- **Change settings:** switch a book's security question, question-email
+  weekday or your own email notifications, when the server enables it.
+- **Create:** start one free trial book after you approve its theme, title and
+  capacity, with a separate permission.
+- **Pay:** none. The server cannot order prints, buy credits or take payments.
+
+Your Meminto role in the book limits all of this; manuscript import, for
+example, is owner-only.
+
 ## How changes are handled
 
 - Suggestions are not authorization. Nothing is saved unless you ask for it.
