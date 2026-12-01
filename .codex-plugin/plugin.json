@@ -1,0 +1,56 @@
+{
+  "name": "meminto-stories",
+  "version": "1.7.0",
+  "description": "From idea to printed book: plan, write and organize your book. Shape chapters, rename titles, revise passages, delete and restore content through the book's trash, import manuscripts and photos, check your credits and what is left in your book, then review the layout and order your printed book in Meminto.",
+  "author": {
+    "name": "Meminto",
+    "email": "support@meminto.com",
+    "url": "https://meminto.com/"
+  },
+  "homepage": "https://meminto.com/",
+  "repository": "https://github.com/zaehlpixel/meminto-stories-claude-plugin",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "books",
+    "book-writing",
+    "memoir",
+    "autobiography",
+    "family-history",
+    "manuscript",
+    "chapter-planning",
+    "writing-coach",
+    "editing",
+    "manuscript-import"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Meminto – Write Your Book",
+    "shortDescription": "Write and print your own book",
+    "longDescription": "Meminto helps you go from a first idea to a printed book. Seven writing workflows help you start a book, find its central thread, plan chapters, coach your writing, revise passages, review continuity, import a manuscript and check print readiness.\n\nYou can start in the conversation without an account. Connect Meminto to work on a stored book: read and search it, save approved text, add photos, keep private working notes, or import a Word, TXT/Markdown or digital PDF manuscript through a private upload link. You can also check your credits and how much of your book's package is left, and start a free trial book.\n\nChanges to existing content are previewed first and saved only after you approve them. Deleted items go to the book's trash and can be restored. Access follows your Meminto permissions. Orders, payments, buying credits and deleting whole books are not supported.",
+    "developerName": "Meminto",
+    "category": "Creativity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://meminto.com/",
+    "supportURL": "https://helpdesk.meminto.com/en/article/meminto-mcp-and-chatgpt-claude-plugin-1uq9dmc/",
+    "privacyPolicyURL": "https://meminto.com/privacy-policy/",
+    "termsOfServiceURL": "https://meminto.com/general-terms-and-conditions/",
+    "defaultPrompt": [
+      "I want to write a book, but I don't know where to start.",
+      "Help me turn my memories and notes into a chapter plan.",
+      "How many credits do I have, and how much is left in my book?"
+    ],
+    "composerIcon": "./assets/logo-square-512x512.png",
+    "logo": "./assets/logo-square-512x512.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "publication": {
+        "release_notes": "1.7.0: Check your credit balance and history and how much of your book's package is left (pages, words, contributors, images, audio, video). Change a few book settings after a preview and your approval. Accounts that already own books can start further free trial books."
+      }
+    }
+  }
+}
