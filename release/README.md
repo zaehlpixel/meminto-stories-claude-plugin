@@ -4,6 +4,12 @@ Not part of the plugin ZIP (`.gitattributes` export-ignore).
 
 ## ChatGPT plugin ZIP
 
+OpenAI reads the listing (subtitle, long description, category, URLs, icon,
+release notes) from `.codex-plugin/plugin.json`. Bump `version` there and in
+`.claude-plugin/plugin.json` together, update `release_notes`, and keep other
+assistants' names out of both descriptions (OpenAI flags them). Subtitle and
+display name: at most 30 characters.
+
     git archive --format=zip --prefix=meminto-stories/ -o meminto-stories-X.Y.Z.zip HEAD
 
 Upload it at platform.openai.com/plugins → "Upload new or existing plugin".
