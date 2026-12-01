@@ -17,20 +17,20 @@ token="$(printf '%s' "$YOURLS_SIGNATURE" | tr -d '[:space:]')"
 
 dir="$(cd "$(dirname "$0")" && pwd)"
 target="$(tr -d '[:space:]' < "$dir/chatgpt-plugin-url.txt")"
-if [[ ! "$target" =~ ^https://chatgpt\.com/plugins/[A-Za-z0-9_]+$ ]]; then
+if [[ ! "$target" =~ ^https://chatgpt\.com/plugins/[A-Za-z0-9_]+(\?[A-Za-z0-9_=\&%+.-]*)?$ ]]; then
   echo "Not a ChatGPT plugin URL: '$target'" >&2
   exit 1
 fi
 
-# Time-limited signature, so the token itself never travels.
-ts="$(date +%s)"
-sig="$(printf '%s%s' "$ts" "$token" | md5sum | cut -d' ' -f1)"
+# memin.to rejects time-limited signatures (md5 of timestamp + token) and
+# accepts only the plain token, so it goes in the POST body over HTTPS,
+# never in a URL.
 
 call() { # action, extra --data-urlencode args...
   local action="$1"; shift
   local out code
   out="$(curl -sS -X POST "$api" -w '\n%{http_code}' \
-    --data-urlencode "timestamp=$ts" --data-urlencode "signature=$sig" \
+    --data-urlencode "signature=$token" \
     --data-urlencode "format=json" --data-urlencode "action=$action" "$@")"
   code="${out##*$'\n'}"; out="${out%$'\n'*}"
   if [[ "$code" != 2* ]]; then
