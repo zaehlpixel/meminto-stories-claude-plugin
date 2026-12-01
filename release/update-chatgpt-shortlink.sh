@@ -12,6 +12,8 @@ set -euo pipefail
 api="${YOURLS_API:-https://memin.to/yourls-api.php}"
 keyword="${YOURLS_KEYWORD:-chatgpt}"
 : "${YOURLS_SIGNATURE:?YOURLS_SIGNATURE is not set}"
+# A pasted secret often carries a trailing newline or spaces.
+token="$(printf '%s' "$YOURLS_SIGNATURE" | tr -d '[:space:]')"
 
 dir="$(cd "$(dirname "$0")" && pwd)"
 target="$(tr -d '[:space:]' < "$dir/chatgpt-plugin-url.txt")"
@@ -22,15 +24,25 @@ fi
 
 # Time-limited signature, so the token itself never travels.
 ts="$(date +%s)"
-sig="$(printf '%s%s' "$ts" "$YOURLS_SIGNATURE" | md5sum | cut -d' ' -f1)"
+sig="$(printf '%s%s' "$ts" "$token" | md5sum | cut -d' ' -f1)"
 
 call() { # action, extra --data-urlencode args...
   local action="$1"; shift
-  curl -sS --fail-with-body -X POST "$api" \
+  local out code
+  out="$(curl -sS -X POST "$api" -w '\n%{http_code}' \
     --data-urlencode "timestamp=$ts" --data-urlencode "signature=$sig" \
-    --data-urlencode "format=json" --data-urlencode "action=$action" "$@"
+    --data-urlencode "format=json" --data-urlencode "action=$action" "$@")"
+  code="${out##*$'\n'}"; out="${out%$'\n'*}"
+  if [[ "$code" != 2* ]]; then
+    echo "YOURLS $action failed (HTTP $code): ${out:0:300}" >&2
+    [[ "$code" == 403 ]] && echo "403 = YOURLS rejected the signature: check the YOURLS_SIGNATURE secret (YOURLS → Tools → signature token)." >&2
+    return 1
+  fi
+  printf '%s' "$out"
 }
-longurl() { python3 -c 'import json,sys; print(json.load(sys.stdin).get("longurl",""))'; }
+longurl() { python3 -c 'import json,sys
+try: print(json.load(sys.stdin).get("longurl",""))
+except ValueError: print("")'; }
 
 current="$(call expand --data-urlencode "shorturl=$keyword" | longurl)"
 echo "memin.to/$keyword currently → ${current:-<unknown>}"
