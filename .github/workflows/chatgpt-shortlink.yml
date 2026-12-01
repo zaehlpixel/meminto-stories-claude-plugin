@@ -1,0 +1,24 @@
+name: ChatGPT short link
+
+# Keeps memin.to/chatgpt pointing at the current ChatGPT plugin.
+# Runs when release/chatgpt-plugin-url.txt changes on main, or by hand.
+on:
+  push:
+    branches: [main]
+    paths: [release/chatgpt-plugin-url.txt]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Point memin.to/chatgpt at the plugin URL
+        env:
+          YOURLS_SIGNATURE: ${{ secrets.YOURLS_SIGNATURE }}
+          YOURLS_API: ${{ vars.YOURLS_API }}
+        run: release/update-chatgpt-shortlink.sh
