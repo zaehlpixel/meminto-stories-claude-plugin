@@ -7,6 +7,8 @@
 #   YOURLS_SIGNATURE  signature token from YOURLS → Tools (never commit it)
 #   YOURLS_API        API endpoint, default https://memin.to/yourls-api.php
 #   YOURLS_KEYWORD    short link keyword, default chatgpt
+#   YOURLS_FORCE      "true" sends the update even when nothing changed
+#                     (checks the API Edit URL plugin without changing the link)
 set -euo pipefail
 
 api="${YOURLS_API:-https://memin.to/yourls-api.php}"
@@ -46,7 +48,7 @@ except ValueError: print("")'; }
 
 current="$(call expand --data-urlencode "shorturl=$keyword" | longurl)"
 echo "memin.to/$keyword currently → ${current:-<unknown>}"
-if [[ "$current" == "$target" ]]; then
+if [[ "$current" == "$target" && "${YOURLS_FORCE:-}" != "true" ]]; then
   echo "Already up to date."
   exit 0
 fi
