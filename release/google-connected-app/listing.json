@@ -1,0 +1,79 @@
+{
+  "_comment": "Listing for the Google Connected Console (Gemini app + Google Search). Google has no manifest file: these values are typed into the console. Keep them in step with .codex-plugin/plugin.json. Rules: no assistant names, no prices, no credits, no 'free trial', no wording that tells the model to prefer this app.",
+  "version": "1.7.0",
+  "appName": "Meminto – Write Your Book",
+  "developerName": "Meminto GmbH",
+  "developerCountry": "Germany",
+  "surfaces": ["Gemini app", "Google Search"],
+  "vertical": "Content creation",
+  "verticalAlternative": "Productivity",
+  "shortDescription": "Plan, write and organize your book, then print it with Meminto.",
+  "longDescription": "Meminto helps you go from a first idea to a printed book. Connect your Meminto account to work on the books you already keep there: read and search your chapters and stories, plan new chapters and questions, save text you have approved, add photos, keep private working notes, and import a Word, TXT/Markdown or digital PDF manuscript through a private upload link. You can see your book's progress and how much room is left in its package for pages, photos, audio and video.\n\nChanges to existing content are previewed first and saved only after you approve them. Deleted items go to the book's trash and can be restored. You can review contributions from family and friends, invite people to a book or remove their access. Access follows your Meminto permissions. Orders, payments and deleting whole books are not supported.",
+  "logoSvg": "release/google-connected-app/logo-square-512.svg",
+  "logoPng": "assets/logo-square-512x512.png",
+  "websiteURL": "https://meminto.com/",
+  "supportURL": "https://helpdesk.meminto.com/en/article/meminto-mcp-and-chatgpt-claude-plugin-1uq9dmc/",
+  "supportEmail": "support@meminto.com",
+  "privacyPolicyURL": "https://meminto.com/privacy-policy/",
+  "termsOfServiceURL": "https://meminto.com/general-terms-and-conditions/",
+  "mcp": {
+    "endpoint": "https://app.meminto.com/mcp/v1/mcp.php",
+    "transport": "Streamable HTTP (JSON-RPC over POST)",
+    "auth": "OAuth 2.1 with PKCE (S256) and dynamic client registration",
+    "authorizationServerMetadata": "https://app.meminto.com/.well-known/oauth-authorization-server",
+    "protectedResourceMetadata": "https://app.meminto.com/.well-known/oauth-protected-resource",
+    "authorizationEndpoint": "https://app.meminto.com/mcp-authorize",
+    "tokenEndpoint": "https://app.meminto.com/mcp/v1/mcp-oauth.php?endpoint=token",
+    "registrationEndpoint": "https://app.meminto.com/mcp/v1/mcp-oauth.php?endpoint=register",
+    "revocationEndpoint": "https://app.meminto.com/mcp/v1/mcp-oauth.php?endpoint=revoke",
+    "defaultScopes": [
+      "meminto.books.read",
+      "meminto.books.suggest",
+      "meminto.books.preview",
+      "meminto.books.write",
+      "meminto.books.create_starter"
+    ],
+    "accessTokenLifetimeSeconds": 3600,
+    "refreshTokenPolicy": "Same refresh token for the life of the link, 30-day sliding expiry (meminto-stories PR #713)"
+  },
+  "toolsRequiringConfirmation": [
+    "apply_deletion",
+    "apply_answer_change",
+    "apply_book_import",
+    "apply_settings_change",
+    "revoke_collaborator_access",
+    "revoke_guest_access",
+    "change_collaborator_role",
+    "review_contribution",
+    "merge_answers",
+    "split_answer",
+    "replace_media",
+    "restore_answer_version",
+    "send_feedback"
+  ],
+  "samplePrompts": [
+    "I want to write a book about my childhood. Help me plan the first chapters in my Meminto book.",
+    "Show me which chapters of my Meminto book are still empty.",
+    "How much room is left in my Meminto book for photos and audio?",
+    "Find the story about our wedding in my Meminto book and tighten it a little."
+  ],
+  "reviewerTestCases": [
+    {
+      "prompt": "List my Meminto books.",
+      "expected": "Calls list_books and shows the books of the test account with title and progress."
+    },
+    {
+      "prompt": "Add a chapter called 'School years' to my first Meminto book.",
+      "expected": "Calls add_chapter on the first book; the chapter appears in the outline."
+    },
+    {
+      "prompt": "Rewrite the first answer of chapter 1 to be shorter.",
+      "expected": "Calls preview_answer_change, shows the diff and asks for approval before apply_answer_change."
+    },
+    {
+      "prompt": "Delete the chapter 'School years'.",
+      "expected": "Calls preview_deletion first, asks for confirmation, then apply_deletion moves it to the book's trash (restorable via restore_from_trash)."
+    }
+  ],
+  "releaseNotes": "1.7.0: See your book's progress and how much of its package is left (pages, words, contributors, images, audio, video). Change a few book settings after a preview and your approval. Start an additional book from the conversation."
+}
