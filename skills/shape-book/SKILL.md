@@ -110,6 +110,30 @@ preview and approval. Refresh the outline before changes and after a partial
 failure, inspect what succeeded, and do not blindly retry additions or moves.
 Confirm only changes backed by tool receipts.
 
+## Delete a chapter, section or answer when asked
+
+If the author asks to delete a whole chapter, a section, an answer or all empty
+sections and the connected server offers `preview_deletion`, do it here; do not
+send them to the app or empty a chapter section by section instead. Find the
+IDs with `get_book_outline`, then call `preview_deletion` with
+`target: "chapter"`, `"section"`, `"answer"` or `"empty_sections"`. It changes
+nothing. Tell the author exactly what would go, including writing by other
+people and any warnings, and call `apply_deletion` with the returned token only
+after an explicit yes. Several chapters need one preview each; show them
+together and ask once for that exact list.
+
+Deleted text goes to the book's trash: `list_trash` shows it and
+`restore_from_trash` brings it back. The chapter heading itself is not kept, so
+restored sections need a chapter again. To keep the sections, move them with
+`move_question` before deleting the chapter. If `apply_deletion` is refused on
+a repeated call, refresh the outline first: the item may already be gone. Whole
+books cannot be deleted here.
+
+If these tools are missing in the current conversation although Meminto is
+connected, do not say that Meminto cannot delete chapters. Say that the tools
+are not available in this chat and suggest a new chat with Meminto, or deleting
+in the Meminto app.
+
 ## When something does not work or is missing
 
 If a tool fails in a way that looks like a defect, or the author misses a function the connector does not offer, you may offer to tell Meminto support. Do it only with the author's agreement: call `send_feedback` first without `confirmed`, which sends nothing and returns the exact report. Show that report in full, including the account name and email and the book's title and id, and call again with `confirmed: true` only after the author says yes. Describe the problem in the author's words and never copy book text into it. Do not send feedback on your own initiative. Without a connected account, point to https://helpdesk.meminto.com instead.
