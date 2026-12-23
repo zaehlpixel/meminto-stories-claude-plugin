@@ -1,6 +1,6 @@
 {
   "name": "meminto-stories",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "description": "From idea to printed book: plan, write and organize your book. Shape chapters, rename titles, revise passages, delete and restore content through the book's trash, review guest contributions, share or revoke access to a book, import manuscripts and photos, see how much of your book's package is left, then review the layout and order your printed book in Meminto.",
   "author": {
     "name": "Meminto",
@@ -49,7 +49,7 @@
   "extensions": {
     "com.openai": {
       "publication": {
-        "release_notes": "1.7.0: See your book's progress and how much of its package is left (pages, words, contributors, images, audio, video). Change a few book settings after a preview and your approval. Start an additional book from the conversation."
+        "release_notes": "1.7.1: Clearer guidance for deleting a chapter, section or answer: preview first, your approval, then the book's trash, from which text can be restored."
       }
     }
   }
